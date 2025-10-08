@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace "org.opencv"
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0"
+
+        // Used when this module is bundled as a library (AAR)
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    // Define source structure for OpenCV Java bindings
+    sourceSets {
+        main {
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
+
+    // Modern Java & Kotlin interoperability
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // Enable newer Gradle compatibility
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // Optional — disable unused BuildConfig to avoid clutter
+    buildFeatures {
+        buildConfig = false
+    }
+
+    // Ensure no namespace conflict warnings
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+        }
+        debug {
+            isDebuggable = true
+        }
+    }
+}
+
+dependencies {
+    // Include any local JAR files if present
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

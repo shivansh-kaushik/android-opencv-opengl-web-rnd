@@ -25,9 +25,10 @@ android {
     // ✅ CMake configuration for native code
     externalNativeBuild {
         cmake {
-            path = file("CMakeLists.txt")
+            path = file("src/main/cpp/CMakeLists.txt")
         }
     }
+
 
     buildTypes {
         release {
